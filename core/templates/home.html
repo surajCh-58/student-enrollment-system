@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Home</title>
+</head>
+<body>
+    {% if not request.user.is_authenticated %}
+    <a href="{% url 'Profile:register' 'student' %}">Student</a>
+    <a href="{% url 'Profile:register' 'teacher' %}">Teacher</a>
+    <a href="{% url 'Profile:login' %}">Login</a>
+    {%endif%}
+    {% if not request.user.is_staff%}
+
+    {% if request.user.is_authenticated %}
+
+        {% if user_type == "student" %}
+            {% include "student_profile.html" %}
+
+        {% elif user_type == "teacher" %}
+            {% include "teacher_profile.html" %}
+            {% include "addcourse.html" %}
+        {% endif %}
+
+        <br><br>
+
+        <a href="{% url 'Profile:logout' %}">Logout</a>
+
+    {% endif %}
+{%endif%}
+</body>
+</html>

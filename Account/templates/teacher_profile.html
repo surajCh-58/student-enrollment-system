@@ -1,0 +1,45 @@
+
+    <h1>Teacher Profile</h1>
+
+    {% if request.user.teacherprofile.image %}
+        <img
+            src="{{ request.user.teacherprofile.image.url }}"
+            alt="Profile Image"
+            width="150"
+        >
+    {% endif %}
+
+    <p>
+        <strong>Username:</strong>
+        {{ request.user.username }}
+    </p>
+
+    <p>
+        <strong>First Name:</strong>
+        {{ request.user.first_name }}
+    </p>
+
+    <p>
+        <strong>Last Name:</strong>
+        {{ request.user.last_name }}
+    </p>
+
+    <p>
+        <strong>Email:</strong>
+        {{ request.user.email }}
+    </p>
+
+    <p>
+        <strong>Phone:</strong>
+        {{ request.user.teacherprofile.phone }}
+    </p>
+
+    <p>
+        <strong>Qualification:</strong>
+        {{ request.user.teacherprofile.qualification }}
+    </p>
+
+    <a href="{% url 'Profile:update' 'teacher' request.user.id %}">
+        Edit Profile
+    </a>
+

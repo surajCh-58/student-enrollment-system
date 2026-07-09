@@ -1,0 +1,29 @@
+<html>
+    <head>
+        <title>All Courses</title>
+    </head>
+    <body>
+        <table>
+            <tr>
+                <th>Title</th>
+                <th>Description</th>
+                <th>created_at</th>
+                <th>Action</th>
+            </tr>
+            {% for course in course %}
+            <tr>
+                <td>{{course.title}}</td>
+                <td>{{course.description}}</td>
+                <td>{{course.created_at}}</td>
+                <td>
+                    <form method="POST" action="{% url 'deletecourse' course.id %}">
+                    {%csrf_token%}
+                    <button type="submit">Delete</button>
+                    </form>
+                    <a href="{% url "editcourse" course.id %}">Edit</a>
+                </td>
+            </tr>
+            {% endfor %}
+        </table>
+    </body>
+    </html>

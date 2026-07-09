@@ -1,0 +1,57 @@
+<html>
+<head>
+    <title>
+        {{ course.title }}
+    </title>
+</head>
+<body>
+
+    <h1>{{ course.title }}</h1>
+
+    <p>{{ course.description }}</p>
+
+    <p>
+        Created:
+        {{ course.created_at }}
+    </p>
+
+    <hr>
+
+    <h2>Enrolled Students</h2>
+
+    {% for enrollment in enrollments %}
+
+        <div>
+
+            <p>
+                Username:
+                {{ enrollment.student.user.username }}
+            </p>
+
+            <p>
+                Name:
+                {{ enrollment.student.user.get_full_name }}
+            </p>
+
+            <p>
+                Email:
+                {{ enrollment.student.user.email }}
+            </p>
+
+            <p>
+                Enrolled At:
+                {{ enrollment.enrolled_at }}
+            </p>
+
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No students enrolled in this course.</p>
+
+    {% endfor %}
+
+</body>
+</html>

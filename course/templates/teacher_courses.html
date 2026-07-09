@@ -1,0 +1,35 @@
+<html>
+<head>
+    <title>My Courses</title>
+</head>
+<body>
+
+    <h1>My Courses</h1>
+
+    {% for course in courses %}
+
+        <div>
+            <h2>{{ course.title }}</h2>
+
+            <p>{{ course.description }}</p>
+
+            <p>
+                Created:
+                {{ course.created_at }}
+            </p>
+
+            <a href="{% url 'Courses:course_students' course.id %}">
+                View Students
+            </a>
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No courses created yet.</p>
+
+    {% endfor %}
+
+</body>
+</html>
