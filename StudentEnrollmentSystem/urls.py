@@ -23,6 +23,7 @@ urlpatterns = [
     path('account/',include('Account.urls')),
     path('course/',include('course.urls')),
     path('',include('core.urls')),
+    path("enroll/", include("enrollment.urls")),
    
 ]
 if settings.DEBUG:

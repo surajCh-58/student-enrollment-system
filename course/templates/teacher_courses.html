@@ -1,8 +1,4 @@
-<html>
-<head>
-    <title>My Courses</title>
-</head>
-<body>
+
 
     <h1>My Courses</h1>
 
@@ -18,9 +14,18 @@
                 {{ course.created_at }}
             </p>
 
-            <a href="{% url 'Courses:course_students' course.id %}">
+            <a href="{% url 'course:allstudents' course.id %}">
                 View Students
             </a>
+            
+            <a href="{% url 'course:editcourse' course.id %}">
+                Edit Course
+            </a>
+
+            <form method="POST" action="{% url 'course:deletecourse' course.id %}">
+                {%csrf_token%}
+               <button type="submit"> Delete Course </button>
+            </form>
         </div>
 
         <hr>
@@ -31,5 +36,3 @@
 
     {% endfor %}
 
-</body>
-</html>

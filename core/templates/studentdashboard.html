@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>student Dashboard</title>
+</head>
+
+<body>
+
+{% if request.user.is_authenticated %}
+
+    {% if is_student %}
+
+        {% include "student_profile.html" %}
+
+        <br><br>
+
+        <a href="{% url 'course:courselist' %}">
+            Browse Course 
+        </a>
+
+        <br><br>
+
+    {% endif %}
+
+{% endif %}
+
+</body>
+</html>

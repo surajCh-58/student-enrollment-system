@@ -1,9 +1,9 @@
 
     <h1>Teacher Profile</h1>
 
-    {% if request.user.teacherprofile.image %}
+    {% if profile.image %}
         <img
-            src="{{ request.user.teacherprofile.image.url }}"
+            src="{{ profile.image.url }}"
             alt="Profile Image"
             width="150"
         >
@@ -11,32 +11,32 @@
 
     <p>
         <strong>Username:</strong>
-        {{ request.user.username }}
+        {{ profile.user.username }}
     </p>
 
     <p>
         <strong>First Name:</strong>
-        {{ request.user.first_name }}
+        {{ profile.user.first_name }}
     </p>
 
     <p>
         <strong>Last Name:</strong>
-        {{ request.user.last_name }}
+        {{ profile.user.last_name }}
     </p>
 
     <p>
         <strong>Email:</strong>
-        {{ request.user.email }}
+        {{ profile.user.email }}
     </p>
 
     <p>
         <strong>Phone:</strong>
-        {{ request.user.teacherprofile.phone }}
+        {{ profile.phone }}
     </p>
 
     <p>
         <strong>Qualification:</strong>
-        {{ request.user.teacherprofile.qualification }}
+        {{ profile.qualification }}
     </p>
 
     <a href="{% url 'Profile:update' 'teacher' request.user.id %}">

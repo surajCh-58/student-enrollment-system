@@ -13,14 +13,6 @@
 
     {% if request.user.is_authenticated %}
 
-        {% if user_type == "student" %}
-            {% include "student_profile.html" %}
-
-        {% elif user_type == "teacher" %}
-            {% include "teacher_profile.html" %}
-            {% include "addcourse.html" %}
-        {% endif %}
-
         <br><br>
 
         <a href="{% url 'Profile:logout' %}">Logout</a>

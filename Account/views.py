@@ -6,6 +6,8 @@ from django.db import transaction
 from django.contrib.auth import login, logout
 from django.contrib.auth.forms import AuthenticationForm
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.models import Group
+from . utils import *
 # Create your views here.
 @transaction.atomic
 def RegisterView(request,role,pk=None):
@@ -32,6 +34,13 @@ def RegisterView(request,role,pk=None):
 
         if user_form.is_valid() and profile_form.is_valid():
             user=user_form.save()
+            if not pk:
+                if role == 'student':
+                    group,_=Group.objects.get_or_create(name='Student')
+                    user.groups.add(group)
+                elif role == 'teacher':
+                    group,_=Group.objects.get_or_create(name='Teacher')
+                    user.groups.add(group)
             profile=profile_form.save(commit=False)
             if not pk:
                 profile.user=user
@@ -41,7 +50,10 @@ def RegisterView(request,role,pk=None):
             else:
                 messages.success(request,"profile has been created sucessfully")
                 login(request,user)
-                return redirect("core:home")
+                if is_student(user):
+                    return redirect("core:student-dashboard")
+                elif is_teacher(user):
+                    return redirect("core:teacher-dashboard")
     else:
             if not pk:
              user_form=UserRegistrationForm()
@@ -68,7 +80,10 @@ def LoginView(request):
      if form.is_valid():
         user=form.get_user()
         login(request,user)
-        return redirect("core:home")
+        if is_teacher(user):
+            return redirect("core:teacher-dashboard")
+        elif is_student(user):
+            return redirect("core:student-dashboard")
     else:
         form=AuthenticationForm()
     return render(request,"Login.html",{'form':form})
@@ -80,8 +95,13 @@ def LogoutView(request):
 
 @login_required
 def TeacherProfileView(request):
+    if not is_teacher(request.user):
+        return redirect("core:home")
     return render(request,'teacher_profile.html')
 
 @login_required
 def StudentProfileView(request):
+    if not is_student(request.user):
+        return redirect("core:home")
+
     return render(request,'student_profile.html')

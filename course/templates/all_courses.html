@@ -1,29 +1,41 @@
-<html>
-    <head>
-        <title>All Courses</title>
-    </head>
-    <body>
-        <table>
-            <tr>
-                <th>Title</th>
-                <th>Description</th>
-                <th>created_at</th>
-                <th>Action</th>
-            </tr>
-            {% for course in course %}
-            <tr>
-                <td>{{course.title}}</td>
-                <td>{{course.description}}</td>
-                <td>{{course.created_at}}</td>
-                <td>
-                    <form method="POST" action="{% url 'deletecourse' course.id %}">
-                    {%csrf_token%}
-                    <button type="submit">Delete</button>
-                    </form>
-                    <a href="{% url "editcourse" course.id %}">Edit</a>
-                </td>
-            </tr>
-            {% endfor %}
-        </table>
-    </body>
-    </html>
+
+{% if messages %}
+
+    {% for message in messages %}
+
+        <p>
+            {{ message }}
+        </p>
+
+    {% endfor %}
+
+{% endif %}
+    <h1>All Courses</h1>
+
+    {% for course in courses %}
+
+        <div>
+            <h2>{{ course.title }}</h2>
+
+            <p>{{ course.description }}</p>
+
+            <p>
+                Created:
+                {{ course.created_at }}
+            </p>
+<a href="{% url 'course:coursedetail' course.slug %}">
+    view
+</a>
+            <a href="{% url 'enroll:enrollcourse' course.id %}">
+    Enroll
+</a>
+        </div>
+
+        <hr>
+
+    {% empty %}
+
+        <p>No courses created yet.</p>
+
+    {% endfor %}
+
