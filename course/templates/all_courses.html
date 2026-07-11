@@ -1,4 +1,21 @@
 
+
+    <h1>All Courses</h1>
+
+    {% for course in courses %}
+
+        <div>
+            <h2>{{ course.title }}</h2>
+            <h3>{{course.teacher.user}}
+            <p>{{ course.description }}</p>
+
+            <p>
+                Created:
+                {{ course.created_at }}
+            </p>
+<a href="{% url 'course:coursedetail' course.slug %}">
+    view
+</a>
 {% if messages %}
 
     {% for message in messages %}
@@ -10,25 +27,7 @@
     {% endfor %}
 
 {% endif %}
-    <h1>All Courses</h1>
-
-    {% for course in courses %}
-
-        <div>
-            <h2>{{ course.title }}</h2>
-
-            <p>{{ course.description }}</p>
-
-            <p>
-                Created:
-                {{ course.created_at }}
-            </p>
-<a href="{% url 'course:coursedetail' course.slug %}">
-    view
-</a>
-            <a href="{% url 'enroll:enrollcourse' course.id %}">
-    Enroll
-</a>
+            
         </div>
 
         <hr>

@@ -8,7 +8,7 @@ app_name = "enroll"
 urlpatterns = [
 
     path(
-        "course/<int:pk>/enroll/",
+        "course/<slug:slug>/enroll/",
         EnrollCourseView,
         name="enrollcourse"
     ),

@@ -10,5 +10,14 @@
             {{course.description}}
             {{course.created_at}}
          </div>
+         {% if is_enrolled %}
+    <a href="{% url 'enroll:enrollcourse' course.slug %}">
+        Unenroll
+    </a>
+{% else %}
+    <a href="{% url 'enroll:enrollcourse' course.slug %}">
+        Enroll
+    </a>
+{% endif %}
     </body>
     </html>

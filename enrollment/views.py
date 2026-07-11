@@ -7,7 +7,7 @@ from .models import Enrollment
 
 
 @login_required
-def EnrollCourseView(request, pk):
+def EnrollCourseView(request, slug):
 
     if not hasattr(request.user, "studentprofile"):
         messages.error(
@@ -21,26 +21,23 @@ def EnrollCourseView(request, pk):
 
     course = get_object_or_404(
         Course,
-        id=pk
+        slug=slug
     )
 
+    enrollment=Enrollment.objects.filter(course=course,student=student)
+    if enrollment.exists():
+        enrollment.delete()
+        messages.success(request,"Unenrolled sucessfully")
 
-    enrollment, created = Enrollment.objects.get_or_create(
+    else:
+        Enrollment.objects.create(
         student=student,
         course=course
     )
-
-
-    if created:
         messages.success(
             request,
             "Successfully enrolled in this course."
         )
-    else:
-        messages.info(
-            request,
-            "You are already enrolled."
-        )
 
-
+  
     return redirect("course:courselist")

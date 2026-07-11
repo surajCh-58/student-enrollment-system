@@ -102,12 +102,16 @@ def CourseDetailView(request, slug):
         ),
         slug=slug
     )
-
+    is_enroll=False
+    if request.user.is_authenticated and hasattr(request.user,'studentprofile'):
+        is_enroll=Enrollment.objects.filter(student=request.user.studentprofile,course=course).exists()
+        
     return render(
         request,
         "coursedetail.html",
         {
-            'course': course
+            'course': course,
+            'is_enrolled':is_enroll
         }
     )
 
